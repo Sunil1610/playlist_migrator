@@ -1,7 +1,17 @@
 import axios from 'axios';
 import { AuthStatus, SpotifyPlaylist, SpotifyTrack, YouTubePlaylist, MigrationSession, MigrationPreview } from '../types';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+// Determine API base URL based on environment
+const getApiBaseUrl = () => {
+  if (process.env.NODE_ENV === 'production') {
+    // In production, API is served from the same domain
+    return window.location.origin;
+  }
+  // In development, use the specified API URL or localhost
+  return process.env.REACT_APP_API_URL || 'http://localhost:5000';
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 const api = axios.create({
   baseURL: API_BASE_URL,

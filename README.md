@@ -106,6 +106,26 @@ npm run build
 npm start
 ```
 
+## Deployment
+
+### Deploy to Vercel
+This application is configured for easy deployment to Vercel:
+
+```bash
+# Quick deployment
+./deploy-vercel.sh
+
+# Or manually
+npm run deploy
+```
+
+For detailed deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
+
+**Important**: After deploying to Vercel, you must:
+1. Set environment variables in Vercel dashboard
+2. Update API redirect URIs to use your Vercel URL
+3. Test the authentication flow
+
 ## Usage
 
 1. **Open your browser** and navigate to `http://localhost:3000`
